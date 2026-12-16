@@ -1,0 +1,5 @@
+# Large model weights — downloaded on demand into the workspace
+models/
+# Results artifacts
+results/
+__pycache__/
