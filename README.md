@@ -1,5 +1,5 @@
 # 2025 CS224r 
-This was the start of where LLMs could generate single shot long horizon python code error free. A year earlier you had to write your own code and the focus was on implementing PPO and the various RL algorithms to understand the tradeoffs. FF to 2026 and the focus has shifted to RSI. Who knows what the future holds but the rate of change from 2024-2026 has been unprecedented.
+This was the start of where LLMs could generate single shot long horizon python code error free. A year earlier you had to write your own code and the focus was on implementing PPO and the various RL algorithms to understand the tradeoffs. FF to 2026 and the content of the projects has progressed past 2025 levels. 
 
 Made some modficications
 1) added a section on Imitation Learning/Behavior cloning
