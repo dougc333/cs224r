@@ -34,26 +34,11 @@ Sawyer robot hand. Picks up a red cube. Use SB3.
 
 DQN:
 ![Atari Breakout evaluation](hw2_videos/long_eval_session-episode-0.gif)
-## Implicit Q Learing and Conservative Q-learing. Implement algo or use reference impls. 
+## Implicit Q Learing and Conservative Q-learing. 
 Uses a replay buffer and have a mujoco ant walk through the maze in Point Mass environment. 
 
 
 ## Goal conditioned RL and HER, Meta Reinforcement Learning
 Modify an existing DQN, Deep Q network to be goal conditioned. Run DQN on 2 envs. Implement Hindsight Experience replay on top of DQN. 
-
-
-
-
-## Setup
-
-Create a new conda environment `cs224r` by running `./setup_env.sh`
-
-Then run the following commands when you're under the `hw3/` folder.
-
-```
-conda activate cs224r
-pip install -r requirements.txt
-pip install -e .
-```
 
 
