@@ -19,6 +19,7 @@ Click a GIF to open the original video. Longer clips are sped up, as noted under
 - [Homework 1: Imitation Learning](#homework-1-imitation-learning)
 - [Homework 2: Online Reinforcement Learning](#homework-2-online-reinforcement-learning)
 - [Homework 3: Offline Reinforcement Learning](#homework-3-offline-reinforcement-learning)
+  - [IQL mazes](#iql-mazes)
 - [Homework 4: Goal-Conditioned and Meta RL](#homework-4-goal-conditioned-and-meta-rl)
 
 ## Homework 1: Imitation Learning
@@ -137,9 +138,15 @@ Actor-critic with a sparse reward: 1.0 only when the nail is hammered in. Use SB
 
 Uses a replay buffer and have a mujoco ant walk through the maze in Point Mass environment.
 
-**Pointmass maze, solved with the IQL agent in `hw3/`.** The blue dot is the agent and the green circle is the goal. Each GIF shows the policy before training, after 5,000 steps and after 50,000 steps.
+#### IQL mazes
+
+Pointmass mazes, solved with the IQL agent in `hw3/`. The blue dot is the agent and the green circle is the goal. Each GIF shows the policy before training, after 5,000 steps and after 50,000 steps.
+
+**Easy maze**
 
 <img src="gifs/hw3/pointmass_easy.gif" width="700" alt="Pointmass Easy maze, IQL agent before, during and after training">
+
+**Medium maze**
 
 <img src="gifs/hw3/pointmass_medium.gif" width="700" alt="Pointmass Medium maze, IQL agent before, during and after training">
 
