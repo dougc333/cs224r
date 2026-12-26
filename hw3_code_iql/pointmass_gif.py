@@ -1,6 +1,6 @@
 """Train IQL on a pointmass maze and film the learned policy.
 
-    cd hw3 && PYTHONPATH=. python scripts/pointmass_gif.py --env PointmassEasy-v0 --out pointmass_easy.gif
+    python pointmass_gif.py --env PointmassEasy-v0 --out pointmass_easy.gif
 
 Uses the Homework 3 settings: RND exploration for 20,000 steps, awac_lambda 1, expectile 0.8.
 """
@@ -110,14 +110,13 @@ if __name__ == '__main__':
     snaps = {}
 
     def snapshot(itr):
-        if itr % 5000 == 0:
+        if itr % 5000 == 0 or itr == a.steps:
             snaps[itr] = copy.deepcopy(trainer.agent.eval_policy.state_dict())
             print(a.env, itr, 'success', success(trainer.eval_env, trainer.agent.eval_policy, 50), flush=True)
-    trainer.dump_density_graphs = snapshot
-
+    trainer.dump_density_graphs = snapshot  # called every 1,000 steps
     trainer.run_training_loop(a.steps, trainer.agent.actor, trainer.agent.eval_policy)
-    snapshot(a.steps // 5000 * 5000)
+    snapshot(a.steps)
     if a.save:
         with open(a.save, 'wb') as f:
             pickle.dump(snaps, f)
-    film(trainer.eval_env, trainer.agent.eval_policy, snaps, [0, 5000, max(snaps)], a.out)
+    film(trainer.eval_env, trainer.agent.eval_policy, snaps, sorted({0, min(5000, a.steps), a.steps}), a.out)

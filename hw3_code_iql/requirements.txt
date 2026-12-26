@@ -1,0 +1,9 @@
+gym==0.25.2
+numpy<2
+torch
+networkx
+scipy
+matplotlib
+opencv-python-headless
+tensorboardX
+pillow
