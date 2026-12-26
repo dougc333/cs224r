@@ -44,13 +44,6 @@ Modify an existing DQN, Deep Q network to be goal conditioned. Run DQN on 2 envs
 
 
 
-
- 
-
-
-
-
-
 ## Setup
 
 Create a new conda environment `cs224r` by running `./setup_env.sh`
