@@ -140,7 +140,7 @@ Uses a replay buffer and have a mujoco ant walk through the maze in Point Mass e
 
 #### IQL mazes
 
-Pointmass mazes, solved with the IQL agent in `hw3/`. The blue dot is the agent and the green circle is the goal. Each GIF shows the policy before training, after 5,000 steps and after 50,000 steps.
+Pointmass mazes, solved with the IQL agent in [`hw3_code_iql`](hw3_code_iql). The blue dot is the agent and the green circle is the goal. Each GIF shows the policy before training, after 5,000 steps and after 50,000 steps.
 
 **Easy maze**
 
@@ -158,8 +158,9 @@ Pointmass mazes, solved with the IQL agent in `hw3/`. The blue dot is the agent 
 One training run per maze, with the homework settings: RND exploration, expectile 0.8, `awac_lambda` 1. To make them again:
 
 ```
-cd hw3
-PYTHONPATH=. python scripts/pointmass_gif.py --env PointmassMedium-v0 --out pointmass_medium.gif
+cd hw3_code_iql
+pip install -r requirements.txt
+python pointmass_gif.py --env PointmassMedium-v0 --out pointmass_medium.gif
 ```
 
 ### Memory tasks: PPO with an LSTM
