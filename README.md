@@ -1,4 +1,4 @@
-# Goal 
+# 2025 CS224r 
 This was the start of where LLMs could generate single shot long horizon python code error free. A year earlier you had to write your own code and the focus was on implementing PPO and the various RL algorithms to understand the tradeoffs. FF to 2026 and the focus has shifted to RSI. Who knows what the future holds but the rate of change from 2024-2026 has been unprecedented.
 
 Made some modficications
@@ -8,7 +8,7 @@ Made some modficications
 4) Mujoco/MPC control, this was amazing. A hand derived Linear algebra linear control solution to a nonlinear control problem. Landmark project.
 5) Atari Games: a review of RL for controlling Atari games.
 
-# 2025 RL cs224r Notes
+
 
 This was at point where LLMs could write code in a single shot and it worked. These assignments are done on colab GPUs when a A100 was available when you requested it. In 2026 when you request a colab A100 on Pro+ you are downgraded to a L4. A100 and G4 and H100 are in such high demand. 
 
