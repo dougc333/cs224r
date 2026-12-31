@@ -35,35 +35,41 @@ def run_episode(
     for _ in range(steps_per_episode):
 
         # ======================== TODO modify code ========================
-        pass
-
         # append goal state to input, and prepare for feeding to the q-network
-        # Hint: state and goal_state are 1d numpy arrays of size (N,). After being
-        # combined, you should have a 1d numpy array of size (2*N,)
+        state = np.asarray(state, dtype=np.float32)
+        goal_state = np.asarray(goal_state, dtype=np.float32)
+        state_goal = np.concatenate([state, goal_state]).astype(np.float32)
 
-        # forward pass to find action
-        # Hint 1: Remember that you need to pass a torch tensor into your Q Network that
-        # is batched since the Q Network expects a batched input. A batch size of 1 is fine.
-        # Hint 2: Remember that Q Networks return an array with size equal to the action space
-        # such that each value represents the estimated value for taking that action. You
-        # want to GREEDILY select the action based on these estimated values.
+        # forward pass to find action (greedy with respect to Q-network)
+        with torch.no_grad():
+            q_input = torch.from_numpy(state_goal).unsqueeze(0)
+            q_values = q_net(q_input)
+            action = int(torch.argmax(q_values, dim=-1).item())
 
         # take action, use env.step
-        # Hint: Remember that env.step is going to return a tuple
-        # (next_state, reward_this_step, done, info) where info is a dict
+        next_state, reward_this_step, done, info = env.step(action)
+        next_state = np.asarray(next_state, dtype=np.float32)
+        reward_val = float(reward_this_step)
 
         # add transition to episode_experience as a tuple of
         # (state, action, reward, next_state, goal)
+        episode_experience.append(
+            (state.copy(), action, np.float32(reward_val), next_state.copy(), goal_state.copy())
+        )
 
         # update episodic return
+        episodic_return += reward_val
 
         # update state
+        state = next_state
 
         # update succeeded bool from the info returned by env.step
-        # Hint: Use the key 'successful_this_state' from the info dictionary
+        if info.get("successful_this_state", False):
+            succeeded = True
 
         # break the episode if done=True
-
+        if done:
+            break
         # ========================      END TODO       ========================
 
     return episode_experience, episodic_return, succeeded

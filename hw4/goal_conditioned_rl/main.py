@@ -6,14 +6,8 @@ import torch
 from torch.utils import tensorboard
 
 import bit_flip_env
-import gym
-import multiworld
-import sawyer_action_discretize
-
 import trainer
 from utils import HERType
-
-multiworld.register_all_envs()
 
 
 if __name__ == '__main__':
@@ -45,6 +39,10 @@ if __name__ == '__main__':
         ) if args.log_dir is None else args.log_dir
 
     elif args.env == 'sawyer_reach':
+        import gym
+        import multiworld
+        import sawyer_action_discretize
+        multiworld.register_all_envs()
         env = gym.make('SawyerReachXYEnv-v1')
         env = sawyer_action_discretize.SawyerActionDiscretize(
             env, render_every_step=False)

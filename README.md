@@ -184,4 +184,19 @@ python pointmass_gif.py --env PointmassMedium-v0 --out pointmass_medium.gif
 
 ## Homework 4: Goal-Conditioned and Meta RL
 
-Modify an existing DQN, Deep Q network to be goal conditioned. Run DQN on 2 envs. Implement Hindsight Experience replay on top of DQN.
+Modify an existing DQN, Deep Q network to be goal conditioned. Run DQN on 2 envs. Implement Hindsight Experience replay on top of DQN, and implement DREAM vs RL² for meta-RL on the bus gridworld.
+
+### Part 1: Goal-Conditioned DQN + Hindsight Experience Replay (BitFlip) & Part 2: Meta-RL (DREAM vs RL²)
+
+<table>
+<tr>
+  <td align="center"><a href="hw4/videos/bit_flip_her_comparison.mp4"><img src="gifs/hw4/bit_flip_her_comparison.gif" width="320" alt="BitFlip 15-bit: No Hindsight vs HER (Final)"></a><br><sub>BitFlip 15-bit: No Hindsight vs HER (Final)</sub></td>
+  <td align="center"><a href="hw4/videos/dream_exploration_exploitation.mp4"><img src="gifs/hw4/dream_exploration_exploitation.gif" width="320" alt="DREAM Exploration and Exploitation (iter 6000)"></a><br><sub>DREAM: Exploration (left) &amp; Exploitation (right)</sub></td>
+  <td align="center"><a href="hw4/videos/rl2_gridworld.mp4"><img src="gifs/hw4/rl2_gridworld.gif" width="190" alt="RL^2 Gridworld (iter 8000)"></a><br><sub>RL²: Exploration → Exploitation</sub></td>
+</tr>
+</table>
+
+<img src="hw4/videos/hw4_plots.png" width="760" alt="CS224R HW4 Learning Curves: BitFlip HER (6, 15, 25 bits) and DREAM vs RL^2">
+
+- **Part 1 (BitFlip):** `no_hindsight` solves 6 bits (`100%`) but fails completely on 15 and 25 bits (`0%`); HER (`final`, `random`, `future`) achieves `100%` success on 6, 15, and 25 bits.
+- **Part 2 (Bus Gridworld `map`):** Both `DREAM` and `RL²` climb from `-3.0` to `-0.30` / `-0.14` meta-test return in ~65k–70k steps. Video files live in [`hw4/videos/`](hw4/videos/).

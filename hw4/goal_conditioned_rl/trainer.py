@@ -48,47 +48,42 @@ def update_replay_buffer(
 
         if her_type == HERType.FINAL:
             # relabel episode based on final state in episode
-            # Hint: Make sure you utilize .copy() to copy numpy arrays whenever needed. 
-            pass
-
-            # get final goal
-
-            # compute new reward
-            # Hint: You can use env_reward_func to compute this. This is
-            # a passed in argument. Info for this variable can be found in
-            # the function description Args section.
-
-            # add to buffer
+            final_goal = episode_experience[-1][3].copy()
+            new_reward = env_reward_function(next_state, final_goal)
+            replay_buffer.add(
+                np.append(state.copy(), final_goal),
+                action,
+                new_reward,
+                np.append(next_state.copy(), final_goal),
+            )
 
         elif her_type == HERType.FUTURE:
             # future: relabel episode based on randomly sampled future state.
             # At each timestep t, relabel the goal with a randomly selected
             # timestep between t and the end of the episode
-            pass
-
-            # for every transition, add num_relabeled transitions to the buffer
-
-            # get random future goal
-            # Hint 1: We are currently at step 'timestep' out of a total of 
-            # 'len(episode_experience)' steps during this episode.
-            # Hint 2: You can use np.random.randint to get a random integer without
-            # any additional imports.
-
-            # compute new reward
-
-            # add to replay buffer
+            for _ in range(num_relabeled):
+                future_idx = np.random.randint(timestep, len(episode_experience))
+                future_goal = episode_experience[future_idx][3].copy()
+                new_reward = env_reward_function(next_state, future_goal)
+                replay_buffer.add(
+                    np.append(state.copy(), future_goal),
+                    action,
+                    new_reward,
+                    np.append(next_state.copy(), future_goal),
+                )
 
         elif her_type == HERType.RANDOM:
             # random: relabel episode based on a random state from the episode
-            pass
-
-            # for every transition, add num_relabeled transitions to the buffer
-
-            # get random goal
-
-            # compute new reward
-
-            # add to replay buffer
+            for _ in range(num_relabeled):
+                rand_idx = np.random.randint(0, len(episode_experience))
+                rand_goal = episode_experience[rand_idx][3].copy()
+                new_reward = env_reward_function(next_state, rand_goal)
+                replay_buffer.add(
+                    np.append(state.copy(), rand_goal),
+                    action,
+                    new_reward,
+                    np.append(next_state.copy(), rand_goal),
+                )
 
         # ========================      END TODO       ========================
 

@@ -144,27 +144,8 @@ class EncoderDecoder(Embedder, relabel.RewardLabeler):
         # ********************************************************
         # ******************* YOUR CODE HERE *********************
         # ********************************************************
-        # TODO: Compute decoder_context_loss, representing the loss function
-        # which will be differentiated with respect to the decoder parameters
-        # omega.
-        #
-        # This should be a tensor of shape (batch_size, episode_len + 1)
-        # where
-        #
-        #   decoder_context_loss[batch][t] = ||g_omega(tau_{:t}) - z||^2_2
-        #
-        # Hint 1: all_decoder_embeddings is a tensor of size (batch_size, episode_len+1, embed_dim) 
-        # such that all_decoder_embeddings[batch][t] represents g_omega(tau_{:t}).
-        # Hint 2: id_embeddings is a tensor of size (batch_size, embed_dim) such that 
-        # id_embeddings[batch] represents z for that batch
-        # Hint 3: Reminder that we want to use stop_gradient(z). The torch.tensor.detach 
-        # function may be helpful.
-        #
-        # You may not need to use all of the parameters passed to this function.
-        #
-        # Parts of the decoder_context_loss are masked below for you to handle
-        # batches of episodes of different lengths. You do not need to do
-        # anything about this.
+        target_z = id_embeddings.detach().unsqueeze(1)
+        decoder_context_loss = ((all_decoder_embeddings - target_z) ** 2).sum(dim=-1)
         # ********************************************************
         # ******************* YOUR CODE HERE *********************
         # ********************************************************
@@ -232,36 +213,9 @@ class EncoderDecoder(Embedder, relabel.RewardLabeler):
         # ********************************************************
         # ******************* YOUR CODE HERE *********************
         # ********************************************************
-        # TODO: Compute rewards and distances.
-        # The rewards variable should be of shape (batch_size, episode_len),
-        # where
-        #   rewards[batch][t] = log q_omega(z | tau_{:t + 1}) -
-        #                       log q_omega(z | tau_{:t}).
-        #
-        # `distances` should be of shape (batch_size, episode_len + 1)
-        # where
-        #   distances[batch][t] = -log q_omega(z | tau_{:t})
-        #
-        # Note that tau_{:t} at t = 0 is just s_t, though this is handled for
-        # you.
-        #
-        # Hint 1: all_decoder_embeddings is a tensor of size (batch_size, episode_len+1, embed_dim) 
-        # such that all_decoder_embeddings[batch][t] represents g_omega(tau_{:t}).
-        # Hint 2: id_embeddings is a tensor of size (batch_size, embed_dim) such that 
-        # id_embeddings[batch] represents z for that batch
-        # Hint 3: Remember that since we parametrize q_omega(z | tau{:t}) as a gaussian, 
-        # we have that log q_omega(z | tau_{:t}) = ||stop_gradient(z) - g(\tau^e_{:t})||_2^2 + C
-        # such that C is constants independent of our weights we backprop on.
-        # Hint 4: Reminder that we want to use stop_gradient(z). The torch.tensor.detach 
-        # function may be helpful.
-        #
-        # The rewards are subsequently masked, to handle batches of episodes
-        # with different lengths, but this is done for you, and you should not
-        # have to handle masking.
-        #
-        # Additionally, a penalty c is applied to the rewards. This is
-        # alredy done for you below, and you don't need to do anything.
-        # See Equation (5) of the DREAM paper if you're curious.
+        target_z = id_embeddings.detach().unsqueeze(1)
+        distances = ((all_decoder_embeddings - target_z) ** 2).sum(dim=-1)
+        rewards = distances[:, :-1] - distances[:, 1:]
         # ********************************************************
         # ******************* YOUR CODE HERE *********************
         # ********************************************************
