@@ -1,0 +1,52 @@
+{
+ "Hopper": {
+  "env": "Hopper-v5",
+  "source": "HW1 expert file",
+  "test": {
+   "full_episodes": 20,
+   "of": 20,
+   "return": 3729.1,
+   "distance": 21.8
+  }
+ },
+ "HalfCheetah": {
+  "env": "HalfCheetah-v5",
+  "source": "HW1 expert file",
+  "test": {
+   "full_episodes": 20,
+   "of": 20,
+   "return": 4146.0,
+   "distance": 221.0
+  }
+ },
+ "Ant": {
+  "env": "Ant-v4",
+  "source": "HW1 expert file",
+  "test": {
+   "full_episodes": 20,
+   "of": 20,
+   "return": 4708.8,
+   "distance": 205.2
+  }
+ },
+ "Walker2d": {
+  "env": "Walker2d-v5",
+  "source": "PPO",
+  "test": {
+   "full_episodes": 18,
+   "of": 20,
+   "return": 5052.3,
+   "distance": 32.5
+  }
+ },
+ "InvertedPendulum": {
+  "env": "InvertedPendulum-v5",
+  "source": "PPO",
+  "test": {
+   "full_episodes": 20,
+   "of": 20,
+   "return": 1000.0,
+   "distance": -0.0
+  }
+ }
+}

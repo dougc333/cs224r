@@ -1,0 +1,1 @@
+{"env": "HalfCheetah-v5", "expert": {"return": 4146.0, "distance": 221.0, "steps": 1000, "full_length": 1.0}, "expert_pairs": 30000, "cloning_error": 0.0008, "bc": {"return": 4186.9, "distance": 223.0, "steps": 1000, "full_length": 1.0}}

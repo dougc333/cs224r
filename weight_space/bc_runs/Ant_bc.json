@@ -1,0 +1,1 @@
+{"env": "Ant-v4", "expert": {"return": 4708.8, "distance": 205.2, "steps": 1000, "full_length": 1.0}, "expert_pairs": 30000, "cloning_error": 0.0003, "bc": {"return": 4686.2, "distance": 203.4, "steps": 1000, "full_length": 1.0}}
