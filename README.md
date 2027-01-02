@@ -182,6 +182,10 @@ python pointmass_gif.py --env PointmassMedium-v0 --out pointmass_medium.gif
 <tr><td align="center"><a href="hw3_videos/unitree.mp4"><img src="gifs/hw3/unitree.gif" width="300" alt="Unitree humanoid"></a><br><sub>Unitree humanoid</sub></td><td align="center"><a href="hw3_videos/anymal_b.mp4"><img src="gifs/hw3/anymal_b.gif" width="300" alt="ANYmal B"></a><br><sub>ANYmal B</sub></td></tr>
 </table>
 
+## Weight-space RL on MuJoCo
+
+A language model editing policy weights, compared with PPO and behaviour cloning. Free baselines have run; the language-model runs have not. Details and a Colab notebook are in [`weight_space/`](weight_space/).
+
 ## Homework 4: Goal-Conditioned and Meta RL
 
 Modify an existing DQN, Deep Q network to be goal conditioned. Run DQN on 2 envs. Implement Hindsight Experience replay on top of DQN, and implement DREAM vs RL² for meta-RL on the bus gridworld.

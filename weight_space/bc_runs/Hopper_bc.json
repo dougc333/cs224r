@@ -1,0 +1,1 @@
+{"env": "Hopper-v5", "expert": {"return": 3729.1, "distance": 21.8, "steps": 1000, "full_length": 1.0}, "expert_pairs": 30000, "cloning_error": 0.0002, "bc": {"return": 2220.9, "distance": 12.9, "steps": 605, "full_length": 0.25}}

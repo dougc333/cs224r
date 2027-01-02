@@ -1,0 +1,1 @@
+{"env": "Walker2d-v5", "expert": {"return": 5156.9, "distance": 33.3, "steps": 996, "full_length": 0.9}, "expert_pairs": 29190, "cloning_error": 0.0012, "bc": {"return": 4761.8, "distance": 30.6, "steps": 942, "full_length": 0.9}}
